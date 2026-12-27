@@ -128,6 +128,15 @@ The code for this module was originally taken from the [Juice](https://github.co
 
 MIT
 
+## Development
+
+Use Node 24 and run `npm ci`, `npm run lint` and `npm test`.
+For watch mode, run `node --watch test.js`. CI also runs the synchronous
+assertions on Node 10 and 12 for compatibility.
+
+The npm overrides for `test-exclude` keep c8 on patched versions of `glob`
+and `minimatch`. Recheck both overrides when updating c8.
+
 ## Coverage
 
 Use Node 24 with full Git history. Run `npm run coverage:gate` for a fresh
