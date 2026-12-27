@@ -4,9 +4,9 @@
   "description": "CSS property constructor.",
   "main": "index.js",
   "scripts": {
-    "test": "mocha",
-    "lint": "gulp lint",
-    "coverage": "c8 --all --include=index.js --reporter=text --reporter=json --reporter=lcovonly mocha",
+    "test": "node test.js",
+    "lint": "eslint index.js test.js",
+    "coverage": "c8 --all --include=index.js --reporter=text --reporter=json --reporter=lcovonly node test.js",
     "coverage:gate": "node tooling/coverage.cjs",
     "test:coverage-gate": "node --test tooling/coverage.test.cjs"
   },
@@ -27,17 +27,21 @@
   },
   "homepage": "https://github.com/jonkemp/css-property",
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "acorn": "^8.19.2",
-    "babel-eslint": "^10.0.3",
     "c8": "^12.0.0",
-    "gulp": "^4.0.2",
-    "gulp-eslint": "^6.0.0",
-    "gulp-mocha": "^7.0.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
     "istanbul-lib-coverage": "^3.2.2",
-    "mocha": "^7.0.0",
     "style-selector": "^2.0.4"
   },
   "files": [
     "index.js"
-  ]
+  ],
+  "overrides": {
+    "test-exclude": {
+      "minimatch": "^11.0.28",
+      "glob": "^15.0.16"
+    }
+  }
 }
