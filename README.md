@@ -1,4 +1,4 @@
-# css-property [![Build Status](https://travis-ci.org/jonkemp/css-property.svg?branch=master)](https://travis-ci.org/jonkemp/css-property) [![Coverage Status](https://coveralls.io/repos/jonkemp/css-property/badge.svg?branch=master&service=github)](https://coveralls.io/github/jonkemp/css-property?branch=master)
+# css-property [![CI](https://github.com/jonkemp/css-property/actions/workflows/main.yml/badge.svg?branch=master)](https://github.com/jonkemp/css-property/actions/workflows/main.yml)
 
 [![NPM](https://nodei.co/npm/css-property.png?downloads=true)](https://nodei.co/npm/css-property/)
 
@@ -127,3 +127,23 @@ The code for this module was originally taken from the [Juice](https://github.co
 ## License
 
 MIT
+
+## Coverage
+
+Use Node 24 with full Git history. Run `npm run coverage:gate` for a fresh
+suite and both checks, `npm run coverage` for reports alone, or
+`npm run test:coverage-gate` for policy fixtures.
+
+The inventory covers `index.js`.
+The c8 line floor is 61/68, measured using the tests from `05ea956`.
+The old nyc count was 13/17. The providers count lines differently.
+At least 80% of changed code lines must have hits. Blanks, comments and
+lines containing only grouping delimiters, commas or semicolons are excluded
+from this comparison. Zero eligible lines is N/A. Branches, statements
+and functions are informational.
+
+The Linux Node 24 job reports missed lines in the Actions summary and keeps
+`gate.json`, `coverage-final.json` and `lcov.info` for seven days.
+PRs compare with the merge base and pushes with the previous tip.
+Clean local and manual runs use the first parent. A root commit counts all
+production lines. Local edits compare with HEAD.
